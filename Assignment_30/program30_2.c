@@ -1,0 +1,63 @@
+/*
+
+Accept N numbers from user and and accept one another number as No, return index of first occuranve
+of that No
+
+Input : N  -  6
+        No - 66
+ Elements  - 85   66  3   93  88 
+Output : 1   
+
+
+*/
+
+#include<stdio.h>
+#include<stdlib.h>
+
+int FirstOccurance(int Arr[], int iLength, int iNo)
+{
+    int iCnt = 0;
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        if(Arr[iCnt]== iNo)
+        {
+            return iCnt;
+        }
+    }
+
+}
+int main()
+{
+    int iSize = 0, iRet = 0, iCnt = 0, iValue = 0;
+    int *p = NULL;
+
+    printf("Enter numebr of elements :");
+    scanf("%d", &iSize);
+
+    printf("Enter the number you want to search :");
+    scanf("%d", &iValue);
+
+    p = (int *)malloc(iSize * sizeof(int));
+
+    if(p == NULL)
+    {
+        printf("Unable to allocate memory");
+        return -1;
+    }
+
+    printf("Enter %d elements : \n", iSize);
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Eneter elements %d : ", iCnt + 1);
+        scanf("%d", &p[iCnt]);
+    }
+
+    iRet = FirstOccurance(p, iSize, iValue);
+
+    printf("Index of number : %d\n", iRet);
+    free(p);
+
+    return EXIT_SUCCESS;
+}
